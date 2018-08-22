@@ -1,3 +1,19 @@
+ Private Function GetErrorVideoDurationList2() As List(Of VideoDuration)
+        Dim ErrorVideoDurationList As New List(Of VideoDuration)
+        Dim tmpList As New List(Of VideoDuration)
+        For Each item As LocalPlayerPlus In m_ListLocalPlayerPlus
+            If item.VideoDurationList IsNot Nothing Then
+                Dim errorList = item.VideoDurationList.Where(Function(x) x.IsHasData = False).ToList()
+                If errorList IsNot Nothing Then
+                    ErrorVideoDurationList.AddRange(errorList)
+                End If
+            End If
+        Next
+        If ErrorVideoDurationList.Count > 0 Then
+            tmpList = Recursive(ErrorVideoDurationList)
+        End If
+        Return tmpList
+    End Function
 Private Function GetIntersectVideoDuration(dateRange1 As VideoDuration, dateRange2 As VideoDuration) As VideoDuration
         Dim _item As VideoDuration = New VideoDuration()
 
