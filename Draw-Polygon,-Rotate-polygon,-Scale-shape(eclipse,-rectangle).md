@@ -1,3 +1,12 @@
+//***) scale shapes(rectangle, polygon, eclipse)
+
+1. From old point and new point => define scale: AB' = scale * AB
+2. define another coordinate of rectangle base on scale: 
+3. => points[] from 2
+4. Create geomytry from 3
+5. Redraw
+
+
 //***) Rotate polygon around center point
 Main)
 	https://math.stackexchange.com/questions/1917449/rotate-polygon-around-center-and-get-the-coordinates
