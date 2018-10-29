@@ -176,7 +176,7 @@ namespace DrawToolsLib
 
             //3. translate back
             return new Point(tmp_x1 + CenterPoint.X, tmp_y1 + CenterPoint.Y);
-                       
+
         }
 
         /// <summary>
@@ -268,14 +268,14 @@ namespace DrawToolsLib
                 case 5:
                     _point = points[2];//bottomRight
                     break;
-                case 6:                   
+                case 6:
                     _point = RotatePoint(new Point(xCenter, rectangleBottom), CenterPoint);
                     break;
                 case 7:
                     _point = points[3];//bottomLeft
                     break;
                 case 8:
-                    _point = RotatePoint(new Point(rectangleLeft, yCenter), CenterPoint);                   
+                    _point = RotatePoint(new Point(rectangleLeft, yCenter), CenterPoint);
                     break;
             }
             return _point;
@@ -300,7 +300,10 @@ namespace DrawToolsLib
                     rectangleTop = point.Y;
                     break;
                 case 4:
-                    rectangleRight = point.X;
+                    //double scaleFactor = GetScaleFactor(point);
+                    //rectangleRight = point.X;
+                    Point newCenterPoint = GetNewCenterPoint(point);
+                    rectangleRight = newCenterPoint.X + newCenterPoint.X -rectangleLeft;
                     break;
                 case 5:
                     rectangleRight = point.X;
@@ -338,41 +341,88 @@ namespace DrawToolsLib
         // a = cosAngle;        b = -sinAngle;           c = Rotate.x + Center.x * cosAngle - Center.y * sinAngle - Center.x
         // a'= sinAngle;        b'= -cosAngle;           c = Rotate.y + Center.x * sinAngle + Center.y * cosAngle - Center.y
 
-        public Point GetOriginCoordinate(Point rotatePoint, centerPoint)
+        //1. Center point O(Ox,Oy) 		Tọa độ điểm kéo resize trên màn hình K(Kx,Ky)		=> đỉnh tam giác vuông H(Kx, Oy)
+        //2. Tìm tọa độ điểm G'(Kx,y) nối O(Ox,Oy) với G' nằm trên đường thẳng nối O(Ox, Oy) và OG' song song với 2 cạnh của rectangle G'(G'x, G'y) nằm trên OF'
+        // + có góc rotate Angle
+        //3. Tìm scale: E'G' = EF' * scale => scale		 (E'x,E'y)	F'(F'x,F'y)  G'(Kx,y) từ 2.	F' là trung điểm B'C' trong rectangle đã rotate theo góc Angle
+        // //4. Tìm O' là tọa độ trọng tâm mới của rectangle sau resize
+        // + EO' = EO * scale(rectangle cũ)			Or E'O' = E'O * scale (rectangle mới sau khi rotate Angle)
+        // + có góc rotate Angle
+        // => O'(O'x, O'y)
+
+        //5. 	+ EO' = EO * scale(rectangle cũ)  O' là tọa độ trọng tâm mới của rectangle  Oy = O'y => O'x
+
+        public Point GetRotatePointWhenResize(Point resizePoint)
         {
             var angle = Angle * System.Math.PI / 180.0;
             double cosAngle = Math.Cos(angle);
             double sinAngle = Math.Sin(angle);
+            Point CenterPoint = new Point(Rectangle.Left + (Rectangle.Width / 2), Rectangle.Top + (Rectangle.Height / 2));
+            //Y^2 -2CenterY*Y + CenterY^2 - (sinAngle^2/cosAngle^2)*(CenterX-resizePoint.X)^2 = 0
+            double a = 1;
+            double b = -2 * CenterPoint.Y;
+            double c = -(Math.Pow(sinAngle, 2) / Math.Pow(cosAngle, 2)) * Math.Pow((CenterPoint.X - resizePoint.X), 2) + Math.Pow(CenterPoint.Y, 2);
+            QuadraticResult result = Quadratic(a, b, c);
+            if (resizePoint.Y < CenterPoint.Y)
+                return new Point(resizePoint.X, result.Value1);
+            else
+                return new Point(resizePoint.X, result.Value2);
+        }
 
+        private double GetScaleFactor(Point resizePoint)
+        {
+            Point CenterPoint = new Point(Rectangle.Left + (Rectangle.Width / 2), Rectangle.Top + (Rectangle.Height / 2));
+            Point Epoint = RotatePoint(new Point(Rectangle.Left, Rectangle.Top + Rectangle.Height/2), CenterPoint);
+            Point Fpoint = RotatePoint(new Point(Rectangle.Right, Rectangle.Top + Rectangle.Height / 2), CenterPoint);
+            Point Gpoint = GetRotatePointWhenResize(resizePoint);
+            double a = Math.Pow((Epoint.X - Gpoint.X), 2) + Math.Pow((Epoint.Y - Gpoint.Y), 2);
+            double b = Math.Pow((Epoint.X - Fpoint.X), 2) + Math.Pow((Epoint.Y - Fpoint.Y), 2);
+            return Math.Sqrt(a/b);
+        }
+
+        private Point GetNewCenterPoint(Point resizePoint)
+        {
+            //EO' = EO * scale;
+            Point CenterPoint = new Point(Rectangle.Left + (Rectangle.Width / 2), Rectangle.Top + (Rectangle.Height / 2));
+            Point Epoint = RotatePoint(new Point(Rectangle.Left, Rectangle.Top + Rectangle.Height / 2), CenterPoint);
+            //X^2 -2Epoint.x*X + Epoint.x^2 - ((Epoint.x - CenterX)^2 + (Epoint.y-CenterY)^2)*scaleFactor^2 = 0
+            double scaleFactor = GetScaleFactor(resizePoint);
+            double a = 1;
+            double b = -2 * Epoint.X;
+            double c = Math.Pow(Epoint.X, 2) - Math.Pow(scaleFactor, 2) * (Math.Pow((Epoint.X - CenterPoint.X), 2) + Math.Pow((Epoint.Y - CenterPoint.Y), 2));
+            QuadraticResult result = Quadratic(a, b, c);
+            return new Point(result.Value1,CenterPoint.Y);
+        }
+
+        public class QuadraticResult
+        {
+            public double Value1 { get; set; }
+            public double Value2 { get; set; }
+            public QuadraticResult(double val1, double val2)
+            {
+                Value1 = val1;
+                Value2 = val2;
+            }
+        }
+
+        /// <summary>
+        /// Quadratic a*Pow(x,2) + bx + c = 0
+        /// </summary>
+        /// <param name="a"></param>
+        /// <param name="b"></param>
+        /// <param name="c"></param>
+        /// <returns></returns>
+        private QuadraticResult Quadratic(double a, double b, double c)
+        {
+            var preRoot = b * b - 4 * a * c;
+            if (preRoot < 0)
+            {
+                return new QuadraticResult(double.NaN, double.NaN);
+            }
+            else
+            {
+                return new QuadraticResult((1.0 * Math.Sqrt(preRoot) - b) / (2.0 * a), (-1.0 * Math.Sqrt(preRoot) - b) / (2.0 * a));
+            }
         }
     }
 }
-
-EF = (2/3) EF'
-EO = (2/3) EO'
-
-	A			B
-	------------
-   E|    O   O'  F|    |F'
-	------------
-	D			C
-	
-	A' B' C' D' E' F' O'
-	
-	     'K
-	    -' G'
-	  -  |
-	-----'H
-	O
-	
-
-	//1. Center point O(Ox,Oy) 		Tọa độ điểm kéo resize trên màn hình K(Kx,Ky)		=> đỉnh tam giác vuông H(Kx, Oy)
-	//2. Tìm tọa độ điểm G'(Kx,y) nối O(Ox,Oy) với G' nằm trên đường thẳng nối O(Ox, Oy) và OG' song song với 2 cạnh của rectangle G'(G'x, G'y) nằm trên OF'
-		 + có góc rotate Angle
-	//3. Tìm scale: E'G' = EF' * scale => scale		 (E'x,E'y)	F'(F'x,F'y)  G'(Kx,y) từ 2.	F' là trung điểm B'C' trong rectangle đã rotate theo góc Angle
-	// //4. Tìm O' là tọa độ trọng tâm mới của rectangle sau resize
-			// + EO' = EO * scale(rectangle cũ)			Or E'O' = E'O * scale (rectangle mới sau khi rotate Angle)
-			// + có góc rotate Angle
-		// => O'(O'x, O'y)
-			
-	//5. 	+ EO' = EO * scale(rectangle cũ)  O' là tọa độ trọng tâm mới của rectangle  Oy = O'y => O'x
