@@ -347,3 +347,32 @@ namespace DrawToolsLib
         }
     }
 }
+
+EF = (2/3) EF'
+EO = (2/3) EO'
+
+	A			B
+	------------
+   E|    O   O'  F|    |F'
+	------------
+	D			C
+	
+	A' B' C' D' E' F' O'
+	
+	     'K
+	    -' G'
+	  -  |
+	-----'H
+	O
+	
+
+	//1. Center point O(Ox,Oy) 		Tọa độ điểm kéo resize trên màn hình K(Kx,Ky)		=> đỉnh tam giác vuông H(Kx, Oy)
+	//2. Tìm tọa độ điểm G'(Kx,y) nối O(Ox,Oy) với G' nằm trên đường thẳng nối O(Ox, Oy) và OG' song song với 2 cạnh của rectangle G'(G'x, G'y) nằm trên OF'
+		 + có góc rotate Angle
+	//3. Tìm scale: E'G' = EF' * scale => scale		 (E'x,E'y)	F'(F'x,F'y)  G'(Kx,y) từ 2.	F' là trung điểm B'C' trong rectangle đã rotate theo góc Angle
+	// //4. Tìm O' là tọa độ trọng tâm mới của rectangle sau resize
+			// + EO' = EO * scale(rectangle cũ)			Or E'O' = E'O * scale (rectangle mới sau khi rotate Angle)
+			// + có góc rotate Angle
+		// => O'(O'x, O'y)
+			
+	//5. 	+ EO' = EO * scale(rectangle cũ)  O' là tọa độ trọng tâm mới của rectangle  Oy = O'y => O'x
