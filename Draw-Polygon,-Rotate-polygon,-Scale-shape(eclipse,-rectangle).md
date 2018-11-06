@@ -1,3 +1,4 @@
+https://stackoverflow.com/questions/8118745/how-can-i-resize-a-rotated-rectangle-with-aspect-ratio
 https://stackoverflow.com/questions/47879845/how-to-set-center-point-of-rectangle-after-rotate-and-resize-keep-old-location
 https://en.wikipedia.org/wiki/Cartesian_coordinate_system#Distance_between_two_points
 https://www.codeproject.com/Tips/1223125/Resize-and-Rotate-Shapes-in-GDIplus
