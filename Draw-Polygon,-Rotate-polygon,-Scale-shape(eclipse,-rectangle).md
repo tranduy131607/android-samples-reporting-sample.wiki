@@ -1,6 +1,7 @@
 https://stackoverflow.com/questions/47879845/how-to-set-center-point-of-rectangle-after-rotate-and-resize-keep-old-location
 https://en.wikipedia.org/wiki/Cartesian_coordinate_system#Distance_between_two_points
 https://www.codeproject.com/Tips/1223125/Resize-and-Rotate-Shapes-in-GDIplus
+https://social.msdn.microsoft.com/Forums/vstudio/en-US/996df497-41d1-42d9-a665-05aa9f35b577/resize-drawingvisual-after-rotation?forum=wpf
 
 //***) scale shapes(rectangle, polygon, eclipse)
 
