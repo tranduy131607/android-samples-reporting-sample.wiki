@@ -1,4 +1,5 @@
 https://stackoverflow.com/questions/47879845/how-to-set-center-point-of-rectangle-after-rotate-and-resize-keep-old-location
+https://en.wikipedia.org/wiki/Cartesian_coordinate_system#Distance_between_two_points
 
 //***) scale shapes(rectangle, polygon, eclipse)
 
