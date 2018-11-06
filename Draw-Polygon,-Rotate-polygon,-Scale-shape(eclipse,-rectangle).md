@@ -1,3 +1,5 @@
+https://stackoverflow.com/questions/47879845/how-to-set-center-point-of-rectangle-after-rotate-and-resize-keep-old-location
+
 //***) scale shapes(rectangle, polygon, eclipse)
 
 1. From old point and new point => define scale: AB' = scale * AB
