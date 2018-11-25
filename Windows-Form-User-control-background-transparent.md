@@ -30,6 +30,7 @@ namespace WindowsFormsApp1
 //https://www.youtube.com/watch?v=LGqaUhO0oZM
 Label1.BackColor = Color.Transparent
 
+//http://www.nullskull.com/q/10128123/make-panel-transparent.aspx
 //https://www.codeguru.com/csharp/.net/net_general/creating-a-.net-transparent-panel.html
 //https://bytes.com/topic/c-sharp/answers/905282-transparent-usercontrol-background
 //https://www.c-sharpcorner.com/article/making-transparent-controls-using-gdi-and-C-Sharp/
