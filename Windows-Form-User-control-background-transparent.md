@@ -25,3 +25,6 @@ namespace WindowsFormsApp1
         }
     }
 }
+
+//https://www.youtube.com/watch?v=NInzFQ-yZHE
+//https://www.youtube.com/watch?v=LGqaUhO0oZM
