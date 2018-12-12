@@ -1,4 +1,5 @@
 //Link
+Main:	https://stackify.com/what-are-windows-services/
 	https://toidicodedao.com/2015/12/15/series-c-hay-ho-tong-quan-ve-windows-services-ws/
 	https://dzone.com/articles/create-windows-services-in-c
 //*) ARCHITECTURE
@@ -124,29 +125,14 @@ using System.Runtime.InteropServices;
 	}
 	
 	
-	
-//***) Rotate polygon around center point
-Main)
-	https://math.stackexchange.com/questions/1917449/rotate-polygon-around-center-and-get-the-coordinates
-	https://math.stackexchange.com/questions/270194/how-to-find-the-vertices-angle-after-rotation
-	https://stackoverflow.com/questions/13767301/how-to-rotate-a-polygon-points-around-a-point-in-java
-Step1. Reorganize your data a bit. Let us store the coordinates (xj,yj) of the vertices of the polygon your points in a 2×n array called P, like this
-	P=[x1y1x2y2x3y3……xnyn]
-Step2. Compute the centroid (a,b) that you need. If you are looking for the centroid of the vertices of the polygon you can do it as follows
-	[ab]=1n([x1y1]+[x2y2]+[x3y3]+...+[xnyn])
-	Note that there are various notions of centroid, depending on how you view your polygon -- a finite set of mass-points, a frame (a set of points and struts) or as a whole object with equally distributed mass inside the polygon. You can check the formulas on the net.
 
-Step 3. Fill up another 2×n array
-	C=[ababab……ab]
-Step 4. Define the 2×2 rotation matrix of angle θ (the angle of rotation you choose)
+Socket programming
+http://csharp.net-informations.com/communications/csharp-socket-programming.htm
+http://csharp.net-informations.com/communications/csharp-server-socket.htm
+http://csharp.net-informations.com/communications/csharp-client-socket.htm
 
-	R=[cosθsinθ−sinθcosθ]
-Step 5. The rotated polygon around the centroid (a,b) with rotation angle θ as follows
+https://docs.microsoft.com/en-us/dotnet/framework/network-programming/socket-code-examples
 
-	Pnew=R⋅(P−C)+C
-	where ⋅ is matrix multiplication and − and + are matrix subtraction and addition (basically component-wise).
+https://www.c-sharpcorner.com/article/socket-programming-in-C-Sharp/
 
-	Pnew contains the vertices of the rotated polygon.
-	
-	
-	TCP/IP
+Main https://www.codeproject.com/Articles/10649/%2FArticles%2F10649%2FAn-Introduction-to-Socket-Programming-in-NET-using
