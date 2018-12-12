@@ -136,3 +136,7 @@ https://docs.microsoft.com/en-us/dotnet/framework/network-programming/socket-cod
 https://www.c-sharpcorner.com/article/socket-programming-in-C-Sharp/
 
 Main https://www.codeproject.com/Articles/10649/%2FArticles%2F10649%2FAn-Introduction-to-Socket-Programming-in-NET-using
+
+
+*) https://dobon.net/vb/dotnet/internet/tcpclientserver.html
+*) http://d.hatena.ne.jp/tanachhi/20090905/1252148140
