@@ -1,25 +1,5 @@
 http://www.vbforums.com/showthread.php?845335-vb-net-Create-NEW-csv-file
-Private Function ConvertToCSV(ByVal dt As DataTable) As String
-    Dim sb As New Text.StringBuilder()
-
-    For Each row As DataRow In dt.Rows
-        sb.AppendLine(String.Join(",", (From i As Object In row.ItemArray Select i.ToString().Replace("""", """""").Replace(",", "\,").Replace(Environment.NewLine, "\" & Environment.NewLine).Replace("\", "\\")).ToArray()))
-    Next
-
-    Return sb.ToString()
-End Function
-
-IO.File.WriteAllText("myfile.csv", ConvertToCSV(MyDataTable))
-
-
-
-
-
-
-
-
-
-
+https://social.msdn.microsoft.com/Forums/vstudio/en-US/40dd5e98-a273-43b1-bcfd-666cca2dd295/how-to-write-data-into-second-line-of-the-same-cell-in-csv-file-using-c-code?forum=csharpgeneral
 
 Imports System.Text
 
@@ -50,7 +30,7 @@ Module Module1
         Dim sb As New Text.StringBuilder()
 
         For Each row As DataRow In dt.Rows
-            sb.AppendLine(String.Join(",", (From i As Object In row.ItemArray Select i.ToString().Replace("""", """""").Replace(",", "\,").Replace(Environment.NewLine, "\" & Environment.NewLine).Replace("\", "\\")).ToArray()))
+            sb.AppendLine(String.Join(",", (From i As Object In row.ItemArray Select i.ToString().Replace("\", "\\")).ToArray()))
         Next
 
         Return sb.ToString()
@@ -67,16 +47,24 @@ Module Module1
         table.Columns.Add("Date", GetType(DateTime))
 
         ' Add five rows with those columns filled in the DataTable.
-        table.Rows.Add(25, "Indocin
-sdgfsdgsd", "David", DateTime.Now)
-        table.Rows.Add(50, "Enebrel
-sdfsdfs", "Sam
-sdfsdf", DateTime.Now)
-        table.Rows.Add(10, "Hydralazine", "Christoff", DateTime.Now)
-        table.Rows.Add(21, "Combivent", "Janet
-sdfsdfsd", DateTime.Now)
-        table.Rows.Add(100, "Dilantin 
-fsdfsdfgdfsgdf", "Melanie", DateTime.Now)
+        table.Rows.Add(25, """jkkllkjk
+sdfsdfsd
+sdfsdfsd""", "David", DateTime.Now)
+        table.Rows.Add(50, """Enebrel 
+Line 1 
+sdfsdf""", DateTime.Now)
+        table.Rows.Add(10, """Hydralazine 
+dfsffds
+sdfsdfsd""", "Christoff", DateTime.Now)
+        table.Rows.Add(21, """Combivent
+dfsfsdf
+sdfsdfsdf""", """sdfsdfsdf
+sdfsdfsd
+sdfsdfsd
+dfsdfsdf""", DateTime.Now)
+        table.Rows.Add(100, """Dilantin 
+sdfsdf
+dfssdfds""", "Melanie", DateTime.Now)
         Return table
     End Function
 End Module
